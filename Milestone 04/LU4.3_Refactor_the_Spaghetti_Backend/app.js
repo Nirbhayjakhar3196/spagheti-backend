@@ -1,4 +1,19 @@
 const express = require('express');
+const userRoutes = require('./routes/user.routes');
+const postRoutes = require('./routes/post.routes');
+
+const app = express();
+
+// Middleware
+app.use(express.json());
+
+// Routes
+app.use('/users', userRoutes);
+app.use('/posts', postRoutes);
+
+// Start server
+app.listen(3000, () => console.log('Server running on port 3000'));
+const express = require('express');
 const { PrismaClient } = require('@prisma/client');
 
 const app = express();
